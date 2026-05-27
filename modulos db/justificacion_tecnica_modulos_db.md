@@ -8,10 +8,14 @@
 **Tablas:** `rol`, `permiso`, `rol_permiso`, `usuario`, `sesion`, `auditoria`
 
 **Descripción:**
-Gestiona la identidad, autenticación y autorización de todos los actores del sistema. Implementa RBAC (Role-Based Access Control) granular con permisos por módulo, sesiones invalidables en tiempo real y trazabilidad completa de todas las operaciones.
+Gestiona la identidad, autenticación y autorización de todos los actores del sistema. Implementa RBAC
+(Role-Based Access Control) granular con permisos por módulo, sesiones invalidables en tiempo real y trazabilidad completa de todas las operaciones.
 
 **Justificación técnica:**
-El modelo de amenazas STRIDE define 15 controles de seguridad obligatorios para el proyecto. Entre ellos, RBAC explícito, invalidación de tokens y auditoría inmutable son los de mayor criticidad. La tabla `auditoria` incluye campos de copia (`usuario_documento`, `usuario_nombre`, `usuario_rol`) para garantizar que el log histórico es autocontenido e inmutable incluso si el usuario es eliminado del sistema, cumpliendo los requisitos de trazabilidad de la Ley 1581 de protección de datos colombiana. La tabla `sesion` permite desactivar accesos en tiempo real sin esperar expiración natural del token.
+El modelo de amenazas STRIDE define 15 controles de seguridad obligatorios para el proyecto. Entre ellos, RBAC explícito, invalidación de tokens y
+auditoría inmutable son los de mayor criticidad. La tabla `auditoria` incluye campos de copia (`usuario_documento`, `usuario_nombre`, `usuario_rol`)
+para garantizar que el log histórico es autocontenido e inmutable incluso si el usuario es eliminado del sistema, cumpliendo los requisitos de
+trazabilidad de la Ley 1581 de protección de datos colombiana. La tabla `sesion` permite desactivar accesos en tiempo real sin esperar expiración natural del token.
 
 ---
 
